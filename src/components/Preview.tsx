@@ -67,9 +67,9 @@ export const Preview = ({ elements }: PreviewProps) => {
 
   if (elements.length === 0) {
     return (
-      <section className="flex flex-1 flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-soft">
-        <h2 className="text-2xl font-semibold text-slate-700">No blocks to preview yet</h2>
-        <p className="mt-2 max-w-md text-sm text-slate-500">
+      <section className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center shadow-soft sm:rounded-3xl sm:p-10">
+        <h2 className="text-lg font-semibold text-slate-700 sm:text-2xl">No blocks to preview yet</h2>
+        <p className="mt-2 max-w-md text-xs text-slate-500 sm:text-sm">
           Switch back to edit mode, drag blocks into the canvas, and come back to preview your page.
         </p>
       </section>
@@ -77,7 +77,7 @@ export const Preview = ({ elements }: PreviewProps) => {
   }
 
   return (
-    <section className="flex flex-1 flex-col gap-6 overflow-y-auto rounded-3xl bg-white p-8 shadow-soft">
+    <section className="flex flex-1 flex-col gap-4 overflow-y-auto rounded-xl bg-white p-4 shadow-soft sm:gap-6 sm:rounded-3xl sm:p-8">
       <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
         {elements.map((element) => {
           if (element.type === 'heading') {
@@ -138,7 +138,7 @@ export const Preview = ({ elements }: PreviewProps) => {
                 </label>
                 <input
                   id={element.id}
-                  className="rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:bg-slate-50 disabled:text-slate-500"
                   placeholder={element.config.placeholder}
                   {...register(element.id, {
                     required: element.config.required ? 'This field is required' : false,
@@ -178,7 +178,7 @@ export const Preview = ({ elements }: PreviewProps) => {
                 <input
                   id={element.id}
                   type="number"
-                  className="rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:bg-slate-50 disabled:text-slate-500"
                   placeholder={element.config.placeholder}
                   {...register(element.id, {
                     required: element.config.required ? 'This field is required' : false,
@@ -219,7 +219,7 @@ export const Preview = ({ elements }: PreviewProps) => {
                 </label>
                 <select
                   id={element.id}
-                  className="rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:bg-slate-50 disabled:text-slate-500"
                   {...register(element.id, {
                     required: element.config.required ? 'Please choose an option' : false,
                   })}
@@ -248,10 +248,11 @@ export const Preview = ({ elements }: PreviewProps) => {
 
           if (element.type === 'checkbox') {
             return (
-              <fieldset key={element.id} className="rounded-lg border border-slate-200 px-4 py-3">
+              <fieldset key={element.id} className="rounded-lg border border-slate-300 px-4 py-3">
                 <label className="flex items-center gap-3 text-sm text-slate-700">
                   <input
                     type="checkbox"
+                    className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500/20"
                     defaultChecked={element.config.defaultChecked}
                     {...register(element.id, {
                       required: element.config.required ? 'This must be checked' : false,

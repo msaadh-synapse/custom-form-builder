@@ -36,20 +36,22 @@ const DragHandle = ({ listeners }: { listeners: Record<string, unknown> }) => (
 )
 
 const BlockActions = ({ id, onDelete, onDuplicate }: { id: string; onDelete: (id: string) => void; onDuplicate: (id: string) => void }) => (
-  <div className="absolute -left-9 top-1/2 flex -translate-y-1/2 flex-col gap-2">
+  <div className="absolute -left-7 top-2 flex flex-row gap-1 sm:-left-9 sm:top-1/2 sm:-translate-y-1/2 sm:flex-col sm:gap-2">
     <button
       type="button"
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow"
+      className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow overflow-hidden sm:h-8 sm:w-8"
       onClick={() => onDuplicate(id)}
+      aria-label="Duplicate"
     >
-      ⧉
+      <span className="text-xs sm:text-sm leading-none">⧉</span>
     </button>
     <button
       type="button"
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-rose-200 bg-white text-rose-500 shadow"
+      className="flex h-7 w-7 items-center justify-center rounded-full border border-rose-200 bg-white text-rose-500 shadow overflow-hidden sm:h-8 sm:w-8"
       onClick={() => onDelete(id)}
+      aria-label="Delete"
     >
-      ✕
+      <span className="text-xs sm:text-sm leading-none">✕</span>
     </button>
   </div>
 )
@@ -73,23 +75,31 @@ const EditableHeading = ({
   onUpdate: CanvasBlockProps['onUpdate']
 }) => {
   const HeadingTag = element.config.level
+  
+  // ECME theme inspired typography styles
+  const headingStyles = {
+    h1: 'text-4xl font-bold leading-tight tracking-tight text-slate-800',
+    h2: 'text-3xl font-semibold leading-tight tracking-tight text-slate-800',
+    h3: 'text-2xl font-semibold leading-snug tracking-tight text-slate-800',
+  }
+  
   return (
-      <HeadingTag
-        className={`w-full rounded border border-transparent bg-transparent font-semibold leading-tight focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40 ${
-          element.config.level === 'h1'
-            ? 'text-3xl'
-            : element.config.level === 'h2'
-              ? 'text-2xl'
-              : 'text-xl'
-        } ${alignmentClassMap[element.config.align]}`}
+    <HeadingTag
+      className={`w-full rounded border border-transparent bg-transparent focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+        headingStyles[element.config.level]
+      } ${alignmentClassMap[element.config.align]}`}
       contentEditable
       suppressContentEditableWarning
-      onBlur={(event) =>
-        onUpdate(element.id, (config) => ({
-          ...config,
-          text: event.currentTarget.textContent ?? '',
-        }))
-      }
+      onBlur={(event) => {
+        const target = event.currentTarget
+        if (target) {
+          const textContent = target.textContent ?? ''
+          onUpdate(element.id, (config) => ({
+            ...config,
+            text: textContent,
+          }))
+        }
+      }}
     >
       {element.config.text}
     </HeadingTag>
@@ -103,16 +113,20 @@ const EditableParagraph = ({
   element: FormElement<'paragraph'>
   onUpdate: CanvasBlockProps['onUpdate']
 }) => (
-    <p
-      className={`min-h-[3rem] w-full rounded border border-transparent bg-transparent text-base leading-relaxed ${alignmentClassMap[element.config.align]} focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40`}
+  <p
+    className={`min-h-[3rem] w-full rounded border border-transparent bg-transparent text-base leading-relaxed text-slate-700 ${alignmentClassMap[element.config.align]} focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20`}
     contentEditable
     suppressContentEditableWarning
-    onBlur={(event) =>
-      onUpdate(element.id, (config) => ({
-        ...config,
-        text: event.currentTarget.textContent ?? '',
-      }))
-    }
+    onBlur={(event) => {
+      const target = event.currentTarget
+      if (target) {
+        const textContent = target.textContent ?? ''
+        onUpdate(element.id, (config) => ({
+          ...config,
+          text: textContent,
+        }))
+      }
+    }}
   >
     {element.config.text}
   </p>
@@ -166,7 +180,7 @@ const EditableField = ({
     <div className="flex flex-col gap-2">
       <label className="text-sm font-medium text-slate-700">
         <input
-          className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+          className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           value={element.config.label}
           onChange={(event) =>
             onUpdate(element.id, (config) => ({
@@ -178,7 +192,7 @@ const EditableField = ({
       </label>
       {'placeholder' in element.config && (
         <input
-          className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+          className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           placeholder="Placeholder"
           value={element.config.placeholder}
           onChange={(event) =>
@@ -191,7 +205,7 @@ const EditableField = ({
       )}
       {'helperText' in element.config && (
         <textarea
-          className="min-h-[60px] w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+          className="min-h-[60px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           placeholder="Helper text"
           value={element.config.helperText ?? ''}
           onChange={(event) =>
@@ -214,7 +228,7 @@ const EditableField = ({
           {element.config.options.map((option, optionIdx) => (
             <div key={option.id} className="flex items-center gap-2">
               <input
-                className="flex-1 rounded border border-slate-200 bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+                className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 value={option.label}
                 onChange={(event) =>
                   onUpdate(element.id, (config) => {
@@ -276,6 +290,7 @@ const EditableField = ({
         <label className="flex items-center gap-2 text-sm text-slate-600">
           <input
             type="checkbox"
+            className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500/20"
             checked={element.config.defaultChecked}
             onChange={(event) =>
               onUpdate(element.id, (config) => ({
@@ -289,6 +304,7 @@ const EditableField = ({
         <label className="flex items-center gap-2 text-sm text-slate-600">
           <input
             type="checkbox"
+            className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500/20"
             checked={element.config.required}
             onChange={(event) =>
               onUpdate(element.id, (config) => ({
@@ -310,7 +326,7 @@ const EditableField = ({
         <div className="flex gap-3">
           <input
             type="number"
-            className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+            className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             placeholder="Min"
             value={element.config.min ?? ''}
             onChange={(event) =>
@@ -322,7 +338,7 @@ const EditableField = ({
           />
           <input
             type="number"
-            className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+            className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             placeholder="Max"
             value={element.config.max ?? ''}
             onChange={(event) =>
@@ -334,7 +350,7 @@ const EditableField = ({
           />
           <input
             type="number"
-            className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+            className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             placeholder="Step"
             value={element.config.step ?? ''}
             onChange={(event) =>
@@ -368,6 +384,7 @@ const EditableField = ({
       <label className="flex items-center gap-2 text-sm text-slate-600">
         <input
           type="checkbox"
+          className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500/20"
           checked={element.config.required}
           onChange={(event) =>
             onUpdate(element.id, (config) => ({
@@ -395,14 +412,14 @@ const CanvasBlock = ({ element, isSelected, onSelect, onDelete, onDuplicate, onU
     transition: transition ?? undefined,
   }
 
-  const wrapperClasses = `relative rounded-2xl border bg-white p-6 shadow-sm transition ${
+  const wrapperClasses = `relative overflow-visible rounded-xl border bg-white p-4 shadow-sm transition sm:rounded-2xl sm:p-6 ${
     isSelected ? 'border-accent ring-2 ring-accent/30' : 'border-slate-200'
   } ${isDragging ? 'opacity-50' : 'opacity-100'}`
 
   const handleSelect = () => onSelect(element.id)
 
   return (
-    <div ref={setNodeRef} style={style} {...attributes} className="relative">
+    <div ref={setNodeRef} style={style} {...attributes} className="relative overflow-visible">
       <article className={wrapperClasses} onClick={handleSelect} role="presentation">
         <DragHandle listeners={listeners as Record<string, unknown>} />
         <BlockActions id={element.id} onDelete={onDelete} onDuplicate={onDuplicate} />
@@ -439,17 +456,17 @@ export const Canvas = ({ elements, selectedId, onSelect, onDelete, onDuplicate, 
   const ids = useMemo<UniqueIdentifier[]>(() => elements.map((element) => element.id), [elements])
 
   return (
-    <section className="relative flex min-h-[calc(100vh-11rem)] flex-1 flex-col rounded-3xl border border-dashed border-slate-300 bg-canvas/60 p-6">
-      <header className="mb-4 flex items-center justify-between">
+    <section className="relative flex min-h-[calc(100vh-11rem)] flex-1 flex-col rounded-xl border border-dashed border-slate-300 bg-canvas/60 p-3 sm:rounded-3xl sm:p-6">
+      <header className="mb-3 flex items-center justify-between sm:mb-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">Canvas</h2>
-          <p className="text-sm text-slate-500">Drag components here and start customising.</p>
+          <h2 className="text-lg font-bold text-slate-800 sm:text-2xl">Canvas</h2>
+          <p className="text-xs text-slate-500 sm:text-sm">Drag components here and start customising.</p>
         </div>
       </header>
 
       <div
         ref={setNodeRef}
-        className={`flex-1 space-y-4 rounded-2xl border border-transparent bg-white/60 p-4 transition ${
+        className={`flex-1 space-y-4 overflow-y-auto rounded-2xl border border-transparent bg-white/60 p-4 pl-12 sm:pl-16 transition ${
           isOver ? 'border-accent/50 bg-accent/5' : ''
         }`}
       >

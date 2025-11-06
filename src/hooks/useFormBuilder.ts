@@ -259,9 +259,17 @@ const loadInitialElements = (): AnyFormElement[] => {
 export const useFormBuilder = () => {
   const [elements, setElements] = useState<AnyFormElement[]>(loadInitialElements)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [canUndo, setCanUndo] = useState(false)
+  const [canRedo, setCanRedo] = useState(false)
 
   const historyRef = useRef<AnyFormElement[][]>([])
   const futureRef = useRef<AnyFormElement[][]>([])
+
+  // Update undo/redo state whenever history changes
+  const updateHistoryState = useCallback(() => {
+    setCanUndo(historyRef.current.length > 0)
+    setCanRedo(futureRef.current.length > 0)
+  }, [])
 
   /**
    * Persist schema changes with a small debounce window.
@@ -286,6 +294,13 @@ export const useFormBuilder = () => {
     }
   }, [elements, selectedId])
 
+  /**
+   * Initialize history state on mount
+   */
+  useEffect(() => {
+    updateHistoryState()
+  }, [updateHistoryState])
+
   const setElementsWithHistory = useCallback(
     (updater: ElementsUpdater) => {
       setElements((previous) => {
@@ -302,11 +317,12 @@ export const useFormBuilder = () => {
           historyRef.current.shift()
         }
         futureRef.current = []
+        updateHistoryState()
 
         return nextElements
       })
     },
-    [],
+    [updateHistoryState],
   )
 
   const addElement = useCallback(
@@ -448,9 +464,10 @@ export const useFormBuilder = () => {
         return current
       }
       futureRef.current.push(current)
+      updateHistoryState()
       return previous
     })
-  }, [])
+  }, [updateHistoryState])
 
   const redo = useCallback(() => {
     setElements((current) => {
@@ -459,12 +476,10 @@ export const useFormBuilder = () => {
         return current
       }
       historyRef.current.push(current)
+      updateHistoryState()
       return next
     })
-  }, [])
-
-  const canUndo = historyRef.current.length > 0
-  const canRedo = futureRef.current.length > 0
+  }, [updateHistoryState])
 
   const exportSchema = useCallback(() => deepClone(elements), [elements])
 
@@ -474,8 +489,9 @@ export const useFormBuilder = () => {
       historyRef.current = []
       futureRef.current = []
       setSelectedId(null)
+      updateHistoryState()
     },
-    [],
+    [updateHistoryState],
   )
 
   const selectedElement = useMemo(

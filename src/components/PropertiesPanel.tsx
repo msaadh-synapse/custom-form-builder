@@ -404,10 +404,10 @@ const renderSelectOptions = (
 
 export const PropertiesPanel = ({ element, onUpdate, onDelete, onDuplicate }: PropertiesPanelProps) => {
   return (
-    <aside className="flex w-80 flex-shrink-0 flex-col gap-4 rounded-2xl bg-panel p-6 shadow-soft">
+    <aside className="flex h-full w-full flex-shrink-0 flex-col gap-3 overflow-y-auto rounded-xl bg-panel p-4 shadow-soft sm:w-80 sm:gap-4 sm:rounded-2xl sm:p-6">
       <header>
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Properties</p>
-        <h2 className="text-xl font-bold text-slate-800">Fine tune selection</h2>
+        <h2 className="text-base font-bold text-slate-800 sm:text-xl">Fine tune selection</h2>
       </header>
 
       {!element && (
@@ -439,7 +439,7 @@ export const PropertiesPanel = ({ element, onUpdate, onDelete, onDuplicate }: Pr
         }
 
         return (
-          <div className="flex flex-1 flex-col gap-6 overflow-y-auto pr-2">
+          <div className="flex flex-1 flex-col gap-6 pr-2">
             <div className="flex items-center justify-between text-sm">
               <span className="rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white">
                 {element.type}
