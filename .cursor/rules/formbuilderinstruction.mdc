@@ -1,0 +1,131 @@
+
+# Custom Form Builder – Cursor Project Instructions
+
+## 🧠 Overview
+You are building a **React + Vite based NPM package** named **`custom-form-builder`**.  
+The goal is to create a **reusable form builder** that integrates **@dnd-kit** (for drag & drop) and **react-hook-form** (for form handling).  
+It must be reusable across multiple Laravel API backends with the same front-end codebase.
+
+---
+
+## 🧩 Core Libraries
+- @dnd-kit (drag & drop support)
+- react-hook-form (RHF integration)
+- TypeScript
+- Vite + Rollup
+- TailwindCSS or shadcn/ui (for clean minimal UI)
+
+---
+
+## 🧱 Components to Include
+Each component must be modular, reusable, and exportable.
+
+- **Headings (h1–h6)** — editable text elements  
+- **Paragraph (p)** — editable text area  
+- **Table Builder** — dynamic rows/columns, RHF-integrated cells  
+- **Basic Inputs:**
+  - Text  
+  - Number  
+  - Select  
+  - Checkbox  
+  - Radio  
+  - Textarea  
+  - Date/Time picker  
+
+---
+
+## 🔌 Integration Rules
+- Every component must integrate with RHF via `useFormContext`.  
+- Dragged components must sync their state with RHF control and watch.  
+- Support custom validation and default values via props.  
+- Allow schema or API endpoint-based form rendering.
+
+Example:
+```tsx
+<FormBuilder schema={schema} apiEndpoint="/api/save-form" />
+````
+
+---
+
+## 📦 Packaging Rules
+
+* Use **Vite** for local development.
+* Use **Rollup** for library build.
+* Build outputs must include:
+
+  * `dist/index.js`
+  * `dist/index.esm.js`
+  * `dist/index.d.ts`
+* All exports from `src/index.ts`:
+
+  ```ts
+  export * from "./components";
+  export { default as FormBuilder } from "./FormBuilder";
+  ```
+
+---
+
+## 🧰 Folder Structure
+
+```
+custom-form-builder/
+├─ src/
+│  ├─ components/
+│  │  ├─ Heading.tsx
+│  │  ├─ Paragraph.tsx
+│  │  ├─ Table.tsx
+│  │  └─ Inputs/
+│  │     ├─ TextInput.tsx
+│  │     ├─ NumberInput.tsx
+│  │     ├─ SelectInput.tsx
+│  │     └─ ...
+│  ├─ hooks/
+│  ├─ utils/
+│  ├─ FormBuilder.tsx
+│  └─ index.ts
+├─ example/
+│  └─ Demo app using Vite + React
+├─ vite.config.ts
+├─ rollup.config.js
+├─ package.json
+└─ tsconfig.json
+```
+
+---
+
+## 🧪 Development Guidelines
+
+* Code should be modular, typed, and documented.
+* Prefer functional components and hooks.
+* UI should be clean and developer-friendly.
+* Must work in both React 18+ and Next.js 14+.
+* Avoid redundant dependency installs.
+
+---
+
+## 🚀 Commands
+
+```bash
+npm run dev          # Local test app
+npm run build        # Library build
+npm run preview      # Preview build
+npm publish          # For release
+```
+
+---
+
+## ✅ Final Goal
+
+You should be able to install and use it like:
+
+```bash
+npm install custom-form-builder
+```
+
+Then in code:
+
+```tsx
+import { FormBuilder } from "custom-form-builder";
+```
+
+The builder must include drag & drop, editable headings, paragraphs, tables, and all RHF-based inputs.
