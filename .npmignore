@@ -1,0 +1,49 @@
+# Source files
+src/
+*.ts
+*.tsx
+!*.d.ts
+
+# Development files
+.vscode/
+.idea/
+*.log
+*.swp
+*.swo
+*~
+
+# Build tools
+vite.config.ts
+tsconfig*.json
+tailwind.config.js
+postcss.config.js
+eslint.config.js
+
+# Development dependencies
+node_modules/
+.git/
+.gitignore
+
+# Test files
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+
+# Documentation (keep README.md)
+REQUIREMENTS_ANALYSIS.md
+
+# Development files
+index.html
+public/
+.env
+.env.local
+.env.*.local
+
+# Build outputs (we only want dist/)
+*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+

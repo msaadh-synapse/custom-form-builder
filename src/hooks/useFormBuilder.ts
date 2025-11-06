@@ -82,7 +82,7 @@ export type FormElement<T extends BuilderElementType = BuilderElementType> =
 
 type ElementsUpdater = (draft: AnyFormElement[]) => AnyFormElement[]
 
-const STORAGE_KEY = 'custom-form-builder-schema'
+const DEFAULT_STORAGE_KEY = 'custom-form-builder-schema'
 const HISTORY_LIMIT = 50
 
 const hasStructuredClone = typeof globalThis.structuredClone === 'function'
@@ -241,9 +241,9 @@ const normalizeTableDimensions = (element: AnyFormElement) => {
   }
 }
 
-const loadInitialElements = (): AnyFormElement[] => {
-  if (typeof window === 'undefined') return []
-  const stored = window.localStorage.getItem(STORAGE_KEY)
+const loadInitialElements = (storageKey?: string): AnyFormElement[] => {
+  if (typeof window === 'undefined' || !storageKey) return []
+  const stored = window.localStorage.getItem(storageKey)
   if (!stored) return []
   try {
     const parsed = JSON.parse(stored) as AnyFormElement[]
@@ -256,8 +256,39 @@ const loadInitialElements = (): AnyFormElement[] => {
   return []
 }
 
-export const useFormBuilder = () => {
-  const [elements, setElements] = useState<AnyFormElement[]>(loadInitialElements)
+export interface UseFormBuilderOptions {
+  /**
+   * Whether to persist schema to localStorage
+   * @default true
+   */
+  persistToLocalStorage?: boolean
+  /**
+   * Custom storage key for localStorage
+   * @default 'custom-form-builder-schema'
+   */
+  storageKey?: string
+  /**
+   * Initial schema to load
+   */
+  initialSchema?: AnyFormElement[]
+}
+
+export const useFormBuilder = (options: UseFormBuilderOptions = {}) => {
+  const {
+    persistToLocalStorage = true,
+    storageKey = DEFAULT_STORAGE_KEY,
+    initialSchema,
+  } = options
+
+  const [elements, setElements] = useState<AnyFormElement[]>(() => {
+    if (initialSchema) {
+      return deepClone(initialSchema)
+    }
+    if (persistToLocalStorage) {
+      return loadInitialElements(storageKey)
+    }
+    return []
+  })
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [canUndo, setCanUndo] = useState(false)
   const [canRedo, setCanRedo] = useState(false)
@@ -275,13 +306,13 @@ export const useFormBuilder = () => {
    * Persist schema changes with a small debounce window.
    */
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (typeof window === 'undefined' || !persistToLocalStorage) return
     const handle = window.setTimeout(() => {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(elements))
+      window.localStorage.setItem(storageKey, JSON.stringify(elements))
     }, 150)
 
     return () => window.clearTimeout(handle)
-  }, [elements])
+  }, [elements, persistToLocalStorage, storageKey])
 
   /**
    * Reset selection when the currently selected element disappears.
