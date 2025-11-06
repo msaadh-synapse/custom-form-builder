@@ -67,9 +67,9 @@ export const Preview = ({ elements }: PreviewProps) => {
 
   if (elements.length === 0) {
     return (
-      <section className="flex flex-1 flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-soft">
-        <h2 className="text-2xl font-semibold text-slate-700">No blocks to preview yet</h2>
-        <p className="mt-2 max-w-md text-sm text-slate-500">
+      <section className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center shadow-soft sm:rounded-3xl sm:p-10">
+        <h2 className="text-lg font-semibold text-slate-700 sm:text-2xl">No blocks to preview yet</h2>
+        <p className="mt-2 max-w-md text-xs text-slate-500 sm:text-sm">
           Switch back to edit mode, drag blocks into the canvas, and come back to preview your page.
         </p>
       </section>
@@ -77,7 +77,7 @@ export const Preview = ({ elements }: PreviewProps) => {
   }
 
   return (
-    <section className="flex flex-1 flex-col gap-6 overflow-y-auto rounded-3xl bg-white p-8 shadow-soft">
+    <section className="flex flex-1 flex-col gap-4 overflow-y-auto rounded-xl bg-white p-4 shadow-soft sm:gap-6 sm:rounded-3xl sm:p-8">
       <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
         {elements.map((element) => {
           if (element.type === 'heading') {

@@ -36,18 +36,20 @@ const DragHandle = ({ listeners }: { listeners: Record<string, unknown> }) => (
 )
 
 const BlockActions = ({ id, onDelete, onDuplicate }: { id: string; onDelete: (id: string) => void; onDuplicate: (id: string) => void }) => (
-  <div className="absolute -left-9 top-1/2 flex -translate-y-1/2 flex-col gap-2">
+  <div className="absolute -left-7 top-2 flex flex-row gap-1 sm:-left-9 sm:top-1/2 sm:-translate-y-1/2 sm:flex-col sm:gap-2">
     <button
       type="button"
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow"
+      className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow sm:h-8 sm:w-8"
       onClick={() => onDuplicate(id)}
+      aria-label="Duplicate"
     >
       ⧉
     </button>
     <button
       type="button"
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-rose-200 bg-white text-rose-500 shadow"
+      className="flex h-7 w-7 items-center justify-center rounded-full border border-rose-200 bg-white text-rose-500 shadow sm:h-8 sm:w-8"
       onClick={() => onDelete(id)}
+      aria-label="Delete"
     >
       ✕
     </button>
@@ -395,7 +397,7 @@ const CanvasBlock = ({ element, isSelected, onSelect, onDelete, onDuplicate, onU
     transition: transition ?? undefined,
   }
 
-  const wrapperClasses = `relative rounded-2xl border bg-white p-6 shadow-sm transition ${
+  const wrapperClasses = `relative rounded-xl border bg-white p-4 shadow-sm transition sm:rounded-2xl sm:p-6 ${
     isSelected ? 'border-accent ring-2 ring-accent/30' : 'border-slate-200'
   } ${isDragging ? 'opacity-50' : 'opacity-100'}`
 
@@ -439,11 +441,11 @@ export const Canvas = ({ elements, selectedId, onSelect, onDelete, onDuplicate, 
   const ids = useMemo<UniqueIdentifier[]>(() => elements.map((element) => element.id), [elements])
 
   return (
-    <section className="relative flex min-h-[calc(100vh-11rem)] flex-1 flex-col rounded-3xl border border-dashed border-slate-300 bg-canvas/60 p-6">
-      <header className="mb-4 flex items-center justify-between">
+    <section className="relative flex min-h-[calc(100vh-11rem)] flex-1 flex-col rounded-xl border border-dashed border-slate-300 bg-canvas/60 p-3 sm:rounded-3xl sm:p-6">
+      <header className="mb-3 flex items-center justify-between sm:mb-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">Canvas</h2>
-          <p className="text-sm text-slate-500">Drag components here and start customising.</p>
+          <h2 className="text-lg font-bold text-slate-800 sm:text-2xl">Canvas</h2>
+          <p className="text-xs text-slate-500 sm:text-sm">Drag components here and start customising.</p>
         </div>
       </header>
 

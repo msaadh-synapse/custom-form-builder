@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   DndContext,
   DragOverlay,
@@ -46,6 +46,15 @@ const App = () => {
 
   const [isPreview, setIsPreview] = useState(false)
   const [activePaletteType, setActivePaletteType] = useState<BuilderElementType | null>(null)
+  const [showSidebar, setShowSidebar] = useState(true)
+  const [showProperties, setShowProperties] = useState(true)
+
+  // Auto-open properties panel on mobile when element is selected
+  useEffect(() => {
+    if (selectedElement && window.innerWidth < 640) {
+      setShowProperties(true)
+    }
+  }, [selectedElement])
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -137,12 +146,12 @@ const App = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-100">
-      <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4 shadow-sm">
+      <header className="flex flex-col gap-3 border-b border-slate-200 bg-white px-4 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Custom Form Builder</p>
-          <h1 className="text-2xl font-bold text-slate-900">Drag &amp; Drop Page + Form Builder</h1>
+          <h1 className="text-xl font-bold text-slate-900 sm:text-2xl">Drag &amp; Drop Page + Form Builder</h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
@@ -181,10 +190,11 @@ const App = () => {
           </button>
           <button
             type="button"
-            className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-md shadow-accent/30 transition hover:bg-accent/90"
+            className="rounded-full bg-accent px-3 py-2 text-xs font-semibold text-white shadow-md shadow-accent/30 transition hover:bg-accent/90 sm:px-4 sm:text-sm"
             onClick={handleExportJson}
           >
-            Export JSON
+            <span className="hidden sm:inline">Export JSON</span>
+            <span className="sm:hidden">Export</span>
           </button>
         </div>
       </header>
@@ -194,28 +204,89 @@ const App = () => {
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
       >
-        <main className="flex flex-1 gap-4 p-4">
-          <Sidebar onAdd={handleAddFromPalette} disabled={isPreview} />
+        <main className="relative flex flex-1 gap-2 p-2 sm:gap-4 sm:p-4">
+          {/* Mobile Sidebar Toggle */}
+          {!isPreview && (
+            <button
+              type="button"
+              onClick={() => setShowSidebar(!showSidebar)}
+              className="fixed left-2 top-20 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-sidebar text-white shadow-lg sm:hidden"
+              aria-label="Toggle sidebar"
+            >
+              {showSidebar ? '✕' : '☰'}
+            </button>
+          )}
 
-          {isPreview ? (
-            <Preview elements={elements} />
-          ) : (
-            <Canvas
-              elements={elements}
-              selectedId={selectedId}
-              onSelect={selectElement}
-              onDelete={deleteElement}
-              onDuplicate={duplicateElement}
-              onUpdate={handleUpdateConfig}
+          {/* Sidebar - Toggleable on mobile, always visible on desktop */}
+          {!isPreview && (
+            <div
+              className={`fixed left-0 top-16 z-40 h-[calc(100vh-4rem)] w-72 overflow-y-auto bg-sidebar/95 p-4 shadow-xl transition-transform sm:relative sm:top-0 sm:z-auto sm:h-auto sm:shadow-soft ${
+                showSidebar ? 'translate-x-0' : '-translate-x-full sm:translate-x-0'
+              }`}
+            >
+              <Sidebar onAdd={handleAddFromPalette} disabled={isPreview} />
+            </div>
+          )}
+
+          {/* Mobile overlay when sidebar is open */}
+          {showSidebar && !isPreview && (
+            <div
+              className="fixed inset-0 z-30 bg-black/50 sm:hidden"
+              onClick={() => setShowSidebar(false)}
             />
           )}
 
+          {/* Canvas/Preview - Main content area */}
+          <div className="flex-1">
+            {isPreview ? (
+              <Preview elements={elements} />
+            ) : (
+              <Canvas
+                elements={elements}
+                selectedId={selectedId}
+                onSelect={selectElement}
+                onDelete={deleteElement}
+                onDuplicate={duplicateElement}
+                onUpdate={handleUpdateConfig}
+              />
+            )}
+          </div>
+
+          {/* Mobile Properties Toggle */}
+          {!isPreview && selectedElement && (
+            <button
+              type="button"
+              onClick={() => setShowProperties(!showProperties)}
+              className="fixed right-2 top-20 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white shadow-lg sm:hidden"
+              aria-label="Toggle properties"
+            >
+              {showProperties ? '✕' : '⚙'}
+            </button>
+          )}
+
+          {/* Properties Panel - Toggleable on mobile, always visible on desktop when element selected */}
           {!isPreview && (
-            <PropertiesPanel
-              element={selectedElement}
-              onUpdate={handleUpdateConfig}
-              onDelete={deleteElement}
-              onDuplicate={duplicateElement}
+            <div
+              className={`fixed right-0 top-16 z-40 h-[calc(100vh-4rem)] w-80 overflow-y-auto bg-panel p-6 shadow-xl transition-transform sm:relative sm:top-0 sm:z-auto sm:shadow-soft ${
+                showProperties && selectedElement
+                  ? 'translate-x-0'
+                  : 'translate-x-full sm:translate-x-0'
+              } ${!selectedElement ? 'hidden sm:block' : ''}`}
+            >
+              <PropertiesPanel
+                element={selectedElement}
+                onUpdate={handleUpdateConfig}
+                onDelete={deleteElement}
+                onDuplicate={duplicateElement}
+              />
+            </div>
+          )}
+
+          {/* Mobile overlay when properties is open */}
+          {showProperties && !isPreview && selectedElement && (
+            <div
+              className="fixed inset-0 z-30 bg-black/50 sm:hidden"
+              onClick={() => setShowProperties(false)}
             />
           )}
         </main>
