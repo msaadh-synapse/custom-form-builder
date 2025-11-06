@@ -16,19 +16,19 @@ A powerful, drag-and-drop form builder for React with support for headings, para
 ## Installation
 
 ```bash
-npm install custom-form-builder
+npm install @msaadh-synapse/form-builder
 ```
 
 or
 
 ```bash
-yarn add custom-form-builder
+yarn add @msaadh-synapse/form-builder
 ```
 
 or
 
 ```bash
-pnpm add custom-form-builder
+pnpm add @msaadh-synapse/form-builder
 ```
 
 ## Peer Dependencies
@@ -51,8 +51,8 @@ The package also requires these dependencies (they will be installed automatical
 ### Basic Usage
 
 ```tsx
-import { FormBuilder } from 'custom-form-builder'
-import 'custom-form-builder/styles'
+import { FormBuilder } from '@msaadh-synapse/form-builder'
+import '@msaadh-synapse/form-builder/styles'
 
 function App() {
   return <FormBuilder />
@@ -62,8 +62,8 @@ function App() {
 ### With Schema Management
 
 ```tsx
-import { FormBuilder, useFormBuilder } from 'custom-form-builder'
-import 'custom-form-builder/styles'
+import { FormBuilder, useFormBuilder } from '@msaadh-synapse/form-builder'
+import '@msaadh-synapse/form-builder/styles'
 import { useState } from 'react'
 
 function App() {
@@ -86,8 +86,8 @@ function App() {
 For more control, you can use the `useFormBuilder` hook directly:
 
 ```tsx
-import { useFormBuilder, Canvas, Sidebar, PropertiesPanel } from 'custom-form-builder'
-import 'custom-form-builder/styles'
+import { useFormBuilder, Canvas, Sidebar, PropertiesPanel } from '@msaadh-synapse/form-builder'
+import '@msaadh-synapse/form-builder/styles'
 import { DndContext } from '@dnd-kit/core'
 
 function CustomFormBuilder() {
@@ -185,7 +185,7 @@ interface AnyFormElement {
 The package uses Tailwind CSS. Make sure to import the styles:
 
 ```tsx
-import 'custom-form-builder/styles'
+import '@msaadh-synapse/form-builder/styles'
 ```
 
 If you're using Tailwind CSS in your project, you may need to configure it to include the package's styles. Add this to your `tailwind.config.js`:
@@ -194,7 +194,7 @@ If you're using Tailwind CSS in your project, you may need to configure it to in
 module.exports = {
   content: [
     './src/**/*.{js,jsx,ts,tsx}',
-    './node_modules/custom-form-builder/dist/**/*.{js,jsx,ts,tsx}',
+    './node_modules/@msaadh-synapse/form-builder/dist/**/*.{js,jsx,ts,tsx}',
   ],
   // ... rest of your config
 }
@@ -205,7 +205,7 @@ module.exports = {
 ### Export Schema
 
 ```tsx
-import { FormBuilder, useFormBuilder } from 'custom-form-builder'
+import { FormBuilder, useFormBuilder } from '@msaadh-synapse/form-builder'
 
 function App() {
   const { exportSchema } = useFormBuilder()
@@ -223,7 +223,7 @@ function App() {
 ### Load Schema
 
 ```tsx
-import { FormBuilder } from 'custom-form-builder'
+import { FormBuilder } from '@msaadh-synapse/form-builder'
 
 function App() {
   const savedSchema = [

@@ -1,5 +1,5 @@
 {
-  "name": "custom-form-builder",
+  "name": "@msaadh-synapse/form-builder",
   "version": "1.0.0",
   "description": "A powerful drag-and-drop form builder for React with support for headings, paragraphs, tables, and form inputs",
   "type": "module",
@@ -38,6 +38,9 @@
   "repository": {
     "type": "git",
     "url": ""
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "dev": "vite",

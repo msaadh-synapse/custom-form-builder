@@ -404,7 +404,7 @@ const renderSelectOptions = (
 
 export const PropertiesPanel = ({ element, onUpdate, onDelete, onDuplicate }: PropertiesPanelProps) => {
   return (
-    <aside className="flex h-full w-full flex-shrink-0 flex-col gap-3 overflow-y-auto rounded-xl bg-panel p-4 shadow-soft sm:w-80 sm:gap-4 sm:rounded-2xl sm:p-6">
+    <div className="flex h-full w-full flex-shrink-0 flex-col gap-3 overflow-y-auto rounded-xl bg-panel p-4 shadow-soft sm:w-80 sm:gap-4 sm:rounded-2xl sm:p-6">
       <header>
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Properties</p>
         <h2 className="text-base font-bold text-slate-800 sm:text-xl">Fine tune selection</h2>
@@ -466,7 +466,7 @@ export const PropertiesPanel = ({ element, onUpdate, onDelete, onDuplicate }: Pr
           </div>
         )
       })()}
-    </aside>
+    </div>
   )
 }
 

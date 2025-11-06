@@ -91,7 +91,7 @@ const PaletteCard = ({ item, onActivate, disabled }: { item: PaletteItem; onActi
  */
 export const Sidebar = ({ onAdd, disabled }: SidebarProps) => {
   return (
-    <aside className="flex w-full max-w-full flex-shrink-0 flex-col gap-3 overflow-x-hidden rounded-xl bg-sidebar/95 p-3 shadow-soft sm:w-72 sm:gap-4 sm:rounded-2xl sm:p-4">
+    <div className="flex w-full max-w-full flex-shrink-0 flex-col gap-3 overflow-x-hidden rounded-xl bg-sidebar/95 p-3 shadow-soft sm:w-72 sm:gap-4 sm:rounded-2xl sm:p-4">
       <header className="space-y-1">
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Components</p>
         <h2 className="text-base font-bold text-white sm:text-xl">Drag blocks into the canvas</h2>
@@ -107,7 +107,7 @@ export const Sidebar = ({ onAdd, disabled }: SidebarProps) => {
           />
         ))}
       </div>
-    </aside>
+    </div>
   )
 }
 
